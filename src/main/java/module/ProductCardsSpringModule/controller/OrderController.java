@@ -1,5 +1,6 @@
 package module.ProductCardsSpringModule.controller;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import module.ProductCardsSpringModule.DTO.PositionDTO;
@@ -56,19 +57,19 @@ public class OrderController {
         // id заказа для формы удаления заказа
         model.addAttribute("orderId", orderId);
 
+        List<Product> products = new ArrayList<>();
         // Если строка передана, выполнится поиск по категории
         if (category != null) {
-            List<Product> products = productService.findProductsByCategory(category);
-            model.addAttribute("products", products);
+            products = productService.findProductsByCategory(category);
         } // Если строка передана, выполнится поиск по имени
         else if (productName != null) {
-            List<Product> products = productService.findProductByName(productName);
-            model.addAttribute("products", products);
+            products = productService.findProductByName(productName);
         } else {
-            // Передаёт весь список продуктов в шаблон
-            List<Product> allProducts = productService.getAllProducts();
-            model.addAttribute("products", allProducts);
+            // Передает список, который был выдан последним, если был выполен поиск
+            // Иначе передаёт весь список продуктов в шаблон
+            products = productService.getProductsByLastRequest();
         }
+        model.addAttribute("products", products);
         return "create-order";
     }
 

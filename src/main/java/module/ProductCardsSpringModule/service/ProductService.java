@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import module.ProductCardsSpringModule.model.Product;
 import module.ProductCardsSpringModule.repository.ProductRepository;
+import module.ProductCardsSpringModule.service.utils.MethodCommand;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,10 +19,12 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final ImageService imageService;
+    private final MethodCommand methodCommand;
 
-    public ProductService(ProductRepository productRepository, ImageService imageService) {
+    public ProductService(ProductRepository productRepository, ImageService imageService, MethodCommand methodCommand) {
         this.productRepository = productRepository;
         this.imageService = imageService;
+        this.methodCommand = methodCommand;
     }
 
     // Сохраняет продукт
@@ -93,6 +96,7 @@ public class ProductService {
 
     // Возвращает список продуктов по категории продкта
     public List<Product> findProductsByCategory(String category) {
+        setMethodCommand("findProductsByCategory", new Object[]{category});
         if (category.equals("allCategories")) {
             return getAllProducts();
         }
@@ -103,6 +107,7 @@ public class ProductService {
 
     // Возвращает список продуктов по названию и сорту
     public List<Product> findProductByName(String productName) {
+        setMethodCommand("findProductByName", new Object[]{productName});
         List<Product> products = getAllProducts();
         ArrayList<Product> productsByName = new ArrayList<>();
 
@@ -114,5 +119,24 @@ public class ProductService {
         }
 
         return productsByName;
+    }
+
+    private void setMethodCommand(String methodName, Object[] args) {
+        methodCommand.setMethodName(methodName);
+        methodCommand.setArgs(args);
+    }
+
+    public List<Product> getProductsByLastRequest() {
+        if (methodCommand.getMethodName() != null) {
+            switch (methodCommand.getMethodName()) {
+                case "findProductsByCategory":
+                    return findProductsByCategory((String) methodCommand.getArgs()[0]);
+                case "findProductByName":
+                    return findProductByName((String) methodCommand.getArgs()[0]);
+                default:
+
+            }
+        }
+        return getAllProducts();
     }
 }

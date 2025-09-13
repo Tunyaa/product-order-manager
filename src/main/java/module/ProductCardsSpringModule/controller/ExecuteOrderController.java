@@ -95,6 +95,7 @@ public class ExecuteOrderController {
 
         return "execute_order";
         }
+        
         // Обновляет позицию
         executeOrderService.updateExecutePosition(position);
         // Загружает список с обновленными полями
