@@ -1,5 +1,6 @@
 package module.ProductCardsSpringModule.controller;
 
+import jakarta.validation.Valid;
 import java.util.Arrays;
 import java.util.List;
 import module.ProductCardsSpringModule.DTO.PositionDTO;
@@ -8,6 +9,8 @@ import module.ProductCardsSpringModule.service.ExecuteOrderService;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -80,9 +83,18 @@ public class ExecuteOrderController {
     @PostMapping("/update")
     public String updateExecutePosition(
             Model model,
-            @ModelAttribute PositionDTO position,
+            @Valid @ModelAttribute PositionDTO position,
+            BindingResult bindingResult,
             @RequestParam(required = false) Long orderId
     ) {
+        
+        if (bindingResult.hasErrors()) {
+            // Добавляем ошибки в модель
+            List<String> errors = bindingResult.getAllErrors().stream().map(e -> e.getDefaultMessage()).toList();
+        model.addAttribute("errors", errors);
+
+        return "execute_order";
+        }
         // Обновляет позицию
         executeOrderService.updateExecutePosition(position);
         // Загружает список с обновленными полями

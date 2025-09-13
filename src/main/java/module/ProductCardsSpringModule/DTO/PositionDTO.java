@@ -1,6 +1,8 @@
 package module.ProductCardsSpringModule.DTO;
 
 import jakarta.persistence.Column;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.UUID;
 import module.ProductCardsSpringModule.model.Product;
@@ -21,10 +23,14 @@ public class PositionDTO {
 
     private String consumer;
 
+    @DecimalMin(value = "0", message = "Цена не может быть отрицателной")
     private BigDecimal buyingPrice;
 
+    @NotNull(message = "Вес обязателен для заполнения")
+    @DecimalMin(value = "0.0", message = "Вес не может быть отрицателный")
     private double purchasedQuantity;
 
+    @DecimalMin(value = "0", message = "Сумма не может быть отрицателной")
     private BigDecimal purchaseAmount;
 
     private Boolean purchased;
