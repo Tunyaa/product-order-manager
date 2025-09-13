@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-//@Component
+@Component
 public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
@@ -19,15 +19,15 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-//        // Создаем администратора
-//        if (!userRepository.existsByUsername("***")) {
-//            User admin = new User();
-//            admin.setUsername("***");
-//            admin.setPassword(passwordEncoder.encode("***"));
-//            admin.setRole("ROLE_ADMIN");
-//            userRepository.save(admin);
-//        }
-//
+        // Создаем администратора
+        if (!userRepository.existsByUsername("Kivi")) {
+            User admin = new User();
+            admin.setUsername("Kivi");
+            admin.setPassword(passwordEncoder.encode("Mango"));
+            admin.setRole("ROLE_ADMIN");
+            userRepository.save(admin);
+        }
+
 //        // Создаем обычного пользователя
 //        if (!userRepository.existsByUsername("***")) {
 //            User user = new User();
