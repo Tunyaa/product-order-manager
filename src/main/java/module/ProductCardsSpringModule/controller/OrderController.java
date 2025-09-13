@@ -132,7 +132,8 @@ public class OrderController {
     public String deleteOrder(@RequestParam(required = false) Long orderId) {
         if (orderId != null) {
             orderService.deleteOrderByID(orderId);
-            return "redirect:/order/showorders";
+//            orderService.clearPositions();
+//            return "redirect:/order/showorders"; Редирект на список заказов или к созданию закза?
         }
         orderService.clearPositions();
         return "redirect:/order/create";
