@@ -33,7 +33,8 @@
 
         <div>
             <img th:src="@{${product.img}}" style="max-height: 200px"/>
-            <h1><span th:text="${product.name + ' '+ product.variety + ' ' + product.currentPrice + 'р/' +product.packing}"></span></h1>
+            <h1><span th:text="${product.name + ' '+ product.variety}"></span></h1>
+            <span th:if="${product.currentPrice != null}"th:text="${product.currentPrice + 'р/' +product.packing}"></span>
 
             <span th:text="${product.country}"></span>
             <div>

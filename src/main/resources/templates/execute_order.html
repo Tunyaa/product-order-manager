@@ -82,21 +82,21 @@
 
                             <div class="form-grid">
                                 <div class="input-group">
-                                    <span class="input-label">Цена/кг ₽</span>
-                                    <input type="number" name="buyingPrice"  placeholder="руб/кг" 
-                                           th:value="${position.buyingPrice != null} ? ${position.buyingPrice} : ''">
+                                    <span class="input-label">Цена/кг ₽</span>                                    
+                                    <input type="number" name="buyingPrice" placeholder="руб/кг" 
+                                           th:value="${position.buyingPrice != null} ? ${position.buyingPrice} : ''" min="0">
                                 </div>
 
                                 <div class="input-group">
                                     <span class="input-label">Вес кг</span>
                                     <input type="number" name="purchasedQuantity" step="0.001" placeholder="Вес кг" required
-                                           th:value="${position.purchasedQuantity > 0} ? ${position.purchasedQuantity} : ''">
+                                           th:value="${position.purchasedQuantity > 0} ? ${position.purchasedQuantity} : ''" min="0">
                                 </div>
 
                                 <div class="input-group">
                                     <span class="input-label">Сумма ₽</span>
                                     <input type="number" name="purchaseAmount" placeholder="Сумма"
-                                           th:value="${position.purchaseAmount != null} ? ${position.purchaseAmount} : ''">
+                                           th:value="${position.purchaseAmount != null} ? ${position.purchaseAmount} : ''" min="0" >
                                 </div>
                             </div>
                             <button type="submit" class="save-btn">Сохранить</button>
@@ -118,3 +118,12 @@
 
     </body>
 </html>
+<script >
+    function validatePrice(input) {
+        if (input.value < 0) {
+            input.setCustomValidity('Цена не может быть отрицательной');
+        } else {
+            input.setCustomValidity('');
+        }
+    }
+</script>
