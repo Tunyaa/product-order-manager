@@ -76,11 +76,6 @@ public class ExecuteOrderService {
     // Принимает из формы аргументы, вычисляет недостающее поле, сохраняет.
     @Monitor
     public void updateExecutePosition(PositionDTO position) {
-        if (position.getBuyingPrice().compareTo(BigDecimal.ONE) < 0
-                || position.getPurchaseAmount().compareTo(BigDecimal.ONE) < 0
-                || position.getQuantity() < 0) {
-            throw new IllegalArgumentException("Цена/Вес/Сумма не может быть отрицательной");
-        }
         // Поле getPurchasedQuantity обязательное поле, проверяется в шаблоне.
         // Принимает buyingPrice, вычисляет purchaseAmount
         if (position.getPurchaseAmount() == null && position.getBuyingPrice() != null) {
@@ -182,6 +177,7 @@ public class ExecuteOrderService {
         position.setPurchasedQuantity(0);
         position.setPurchaseAmount(null);
         position.setPurchased(false);
+        position.getProduct().removeLastPriceHistory();
         // Сохраняет позицию
         positionRepository.save(position);
     }

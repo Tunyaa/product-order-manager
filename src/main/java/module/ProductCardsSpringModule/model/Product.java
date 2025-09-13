@@ -62,6 +62,25 @@ public class Product {
         }
     }
     
+    
+    public void removeLastPriceHistory() {
+        if (priceHistory != null && !priceHistory.isEmpty()) {
+            // Удаляем последний элемент
+            PriceHistory lastHistory = priceHistory.remove(priceHistory.size() - 1);
+            
+            // Обновляем текущую цену на предыдущую (если есть история)
+            if (!priceHistory.isEmpty()) {
+                PriceHistory previous = priceHistory.get(priceHistory.size() - 1);
+                this.currentPrice = previous.getPrice();
+            } else {
+                this.currentPrice = null;
+            }
+            
+            // Опционально: разрываем связь с продуктом
+            lastHistory.setProduct(null);
+        }
+    }
+    
     public Long getId() {
         return id;
     }

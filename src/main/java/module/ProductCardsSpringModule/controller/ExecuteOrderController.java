@@ -106,8 +106,8 @@ public class ExecuteOrderController {
 
     // Отменяет обновленную позицию
     // Статус, цена, количество, сумма возвращаются в исходное состояние
-    @PostMapping("/switch_checkbox")
-    public String switchCheckbox(@ModelAttribute PositionDTO position) {
+    @PostMapping("/clearPosition")
+    public String clearExicutePosition(@ModelAttribute PositionDTO position) {
 
         executeOrderService.clearExicutePositionByID(position.getId());
         return "redirect:/execute/execute_order?id=" + executeOrderService.getCurrentOrderId();

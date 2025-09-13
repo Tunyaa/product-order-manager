@@ -107,7 +107,7 @@
 
                         <div class="clear-container">
 
-                            <form th:action="@{/execute/switch_checkbox}" method="post" th:object="${position}">
+                            <form th:action="@{/execute/clearPosition}" method="post" th:object="${position}">
                                 <input type="hidden" name="id" th:value="${position.id}">
                                 <button type="submit" class="clear">x</button>
                             </form>
