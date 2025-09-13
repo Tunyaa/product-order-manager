@@ -32,7 +32,7 @@ public class SecurityConfig {
                 )
                 .formLogin(form -> form
                 .loginPage("/login")
-                .defaultSuccessUrl("/order/create", true)
+                .defaultSuccessUrl("/order/create?category=allCategories", true)
                 .permitAll()
                 )
                 .logout(logout -> logout
