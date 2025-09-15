@@ -38,11 +38,6 @@ a, a:link, a:visited, a:hover, a:active {
 /* COMMON */
 
 body {
-	display: flex;
-    align-items: center;
-    justify-content: center;
-	min-height: 100vh;
-	padding: 20px;
 	background: #f6f8fa;
 	font-family: system-ui, sans-serif;
 	color: #24292e;
@@ -68,11 +63,19 @@ input:focus {
     color: #2f855a;
 }
 
-/* LOGIN */
+/* LOGIN PAGE*/
+
+.wrap {
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    padding: 0 20px;
+}
 
 .login-container {
 	width: 100%;
 	max-width: 450px;
+    margin: auto;
 	padding: 30px 25px;
 	border-radius: 20px;	
 	border: 1px solid #e1e4e8;
@@ -167,6 +170,14 @@ input:focus {
 		margin-bottom: 30px;
 		font-size: 12px;
 	}
+}
+
+/* SUPPORTS */
+
+@supports(height:100dvh){
+    .wrap {
+        height: 100dvh;
+    }
 }
 
 /* TEMP "ДАЛЕЕ РАЗБЕРЕМСЯ... */

@@ -7,29 +7,33 @@
         <link rel="stylesheet" th:href="@{/css/common.css}">
     </head>
     <body>
-        <div class="login-container">
-            <h2>Авторизация</h2>
+        <div class="wrap">
 
-            <div th:if="${param.error}" class="error">
-                Неверный логин или пароль
-            </div>
+            <div class="login-container">
+                <h2>Авторизация</h2>
 
-            <div th:if="${param.logout}" class="success">
-                Вы успешно вышли из системы
-            </div>
-
-            <form th:action="@{/login}" method="post">
-                <div>
-                    <input type="text" name="username" placeholder="Введите логин"  autocomplete="off" required>
+                <div th:if="${param.error}" class="error">
+                    Неверный логин или пароль
                 </div>
 
-                <div>
-                    <input type="password" name="password" placeholder="Введите пароль"  autocomplete="off" required>
+                <div th:if="${param.logout}" class="success">
+                    Вы успешно вышли из системы
                 </div>
 
-                <button type="submit">Войти</button>
-            </form>
-			
+                <form th:action="@{/login}" method="post">
+                    <div>
+                        <input type="text" name="username" placeholder="Введите логин"  autocomplete="off" required>
+                    </div>
+
+                    <div>
+                        <input type="password" name="password" placeholder="Введите пароль"  autocomplete="off" required>
+                    </div>
+
+                    <button type="submit">Войти</button>
+                </form>
+                
+            </div>
+            
         </div>
     </body>
 </html>
