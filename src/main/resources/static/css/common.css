@@ -74,16 +74,6 @@ input:focus {
 	display:none;
 }
 
-.backdrop {
-	display: none;
-	position: fixed;    
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-	background: rgba(0, 0, 0, .4);
-}
-
 .wrap {
 	display: flex;
     flex-wrap: wrap;
@@ -92,6 +82,16 @@ input:focus {
 	margin-top: 31px;
     padding: 10px;
     overflow: auto;    
+}
+
+.backdrop {
+	display: none;
+	position: fixed;    
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+	background: rgba(0, 0, 0, .4);
 }
 
 /* LOGIN PAGE*/
@@ -265,8 +265,9 @@ input:focus {
     background: #2f363d;
 }
 
-.nav-menu.open ~ .wrap .backdrop,
-.nav-menu.open.menu .nav-list {
+.nav-menu.open.menu .nav-list,
+.nav-menu.open.cart ~ .wrap .section-cart,
+.nav-menu.open ~ .wrap .backdrop {
 	display: block;
 }
 
@@ -275,6 +276,21 @@ input:focus {
 .container {
 
 }
+
+/* MESSAGE */
+
+/* CART */
+
+.section-cart {
+	display: none;
+	position: fixed;    
+    z-index: 100;
+	background: #fff;
+}
+
+/* PRODUCTS */
+
+/* FOOTER */
 
 /* FOR MOBILE */
   
@@ -316,3 +332,8 @@ input:focus {
 }
 
 /* TEMP "ДАЛЕЕ РАЗБЕРЕМСЯ... */
+
+img {
+	width: 20px;
+	height: 20px;
+}

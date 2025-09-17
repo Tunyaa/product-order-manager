@@ -1,75 +1,54 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div th:fragment="cart_for_order_fragment" class="section-cart">
+    <div class="section-title">
+        <span class="cart-toggle-area">
+            🛒 Корзина 
+            <span th:if="${positions != null and !positions.empty}" 
+                    th:text="'(' + ${positions.size()} + ')'" 
+                    class="cart-item-count">
+            </span>
+        </span>
+        <div>                        
+            <button id="cartBtn" class="cart-toggle-btn">
+                <span id="cartToggleIcon">▼</span>
+            </button>
+        </div>
+    </div>
 
-
-    </head>
-    <body>
-        <nav th:fragment="cart_for_order_fragment">
-
-            <div class="section-card">
-                <div class="section-title">
-                    <span class="cart-toggle-area">
-                        🛒 Корзина 
-                        <span th:if="${positions != null and !positions.empty}" 
-                              th:text="'(' + ${positions.size()} + ')'" 
-                              class="cart-item-count">
-                        </span>
-                    </span>
-                    <div>                        
-                        <button id="cartBtn" class="cart-toggle-btn">
-                            <span id="cartToggleIcon">▼</span>
-                        </button>
+    <div id="cartContent" class="cart-collapsed">
+        <div th:if="${positions != null and !positions.empty}">
+            <div th:each="position : ${positions}" class="cart-item">
+                <img th:src="@{${position.product.img}}" class="cart-item-img" th:alt="${position.product.name}">
+                <div class="cart-item-info">
+                    <div class="cart-item-name" th:text="${position.product.name}"></div>
+                    <div class="cart-item-details">
+                        <span th:text="${#numbers.formatDecimal(position.quantity, 1, 1) + ' кг'}"></span>
+                        <span th:if="${position.consumer != null}" th:text="' | ' + ${position.consumer}"></span>
                     </div>
                 </div>
-
-                <div id="cartContent" class="cart-collapsed">
-                    <div th:if="${positions != null and !positions.empty}">
-                        <div th:each="position : ${positions}" class="cart-item">
-                            <img th:src="@{${position.product.img}}" class="cart-item-img" th:alt="${position.product.name}">
-                            <div class="cart-item-info">
-                                <div class="cart-item-name" th:text="${position.product.name}"></div>
-                                <div class="cart-item-details">
-                                    <span th:text="${#numbers.formatDecimal(position.quantity, 1, 1) + ' кг'}"></span>
-                                    <span th:if="${position.consumer != null}" th:text="' | ' + ${position.consumer}"></span>
-                                </div>
-                            </div>
-                            <div class="cart-item-actions">
-                                <form th:action="@{/order/deletePosition}" method="post">
-                                    <input type="hidden" name="id" th:value="${position.id}">
-                                    <button type="submit" class="btn btn-danger btn-sm">×</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div th:if="${positions == null or positions.empty}" class="empty-cart">
-                        Корзина пуста
-                    </div>
-
-                    <div class="action-buttons" th:if="${positions != null and !positions.empty}">
-                        <form th:action="@{/order/create}" method="post">
-                            <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
-                        </form>
-                        <form th:action="@{/order/clear}" method="post" style="display: inline;">
-                            <button type="submit" class="btn btn-danger btn-sm">Очистить</button>
-                        </form>                        
-                        <form th:action="@{/order/deleteorder}" method="post" >                             
-                            <input type="hidden" name="orderId" th:value="${orderId}">
-                            <button type="submit" class="btn btn-danger btn-sm">Удалить заказ</button>
-                        </form>
-                    </div>
+                <div class="cart-item-actions">
+                    <form th:action="@{/order/deletePosition}" method="post">
+                        <input type="hidden" name="id" th:value="${position.id}">
+                        <button type="submit" class="btn btn-danger btn-sm">×</button>
+                    </form>
                 </div>
             </div>
+        </div>
 
-        </nav>
-    </body>
+        <div th:if="${positions == null or positions.empty}" class="empty-cart">
+            Корзина пуста
+        </div>
 
-</html>
-
-
-
-
-
+        <div class="action-buttons" th:if="${positions != null and !positions.empty}">
+            <form th:action="@{/order/create}" method="post">
+                <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            </form>
+            <form th:action="@{/order/clear}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger btn-sm">Очистить</button>
+            </form>                        
+            <form th:action="@{/order/deleteorder}" method="post" >                             
+                <input type="hidden" name="orderId" th:value="${orderId}">
+                <button type="submit" class="btn btn-danger btn-sm">Удалить заказ</button>
+            </form>
+        </div>
+    </div>
+</div>

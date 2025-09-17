@@ -30,13 +30,19 @@ document.addEventListener('DOMContentLoaded', () => {
             navMenu.classList.add('open', btnType);
             });
         });
-
-        // Обработка клика вне меню и кнопок
+    
+        // Обработка клика вне меню и кнопок + исключение по клику на .section-cart
         document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !Array.from(buttons).some(b => b.contains(e.target))) {
-            navMenu.classList.remove('open', 'menu', 'cart');
+            const target = e.target;
+            const isClickInsideMenu = navMenu.contains(target);
+            const isClickOnButton = Array.from(buttons).some(b => b.contains(target));
+            const isClickOnSectionCart = target.closest('.section-cart') !== null;
+
+            if (!isClickInsideMenu && !isClickOnButton && !isClickOnSectionCart) {
+                navMenu.classList.remove('open', 'menu', 'cart');
             }
         });
+        
     }
 
     setupNavMenu({
