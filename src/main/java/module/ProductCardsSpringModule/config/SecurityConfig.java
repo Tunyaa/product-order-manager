@@ -26,20 +26,12 @@ public class SecurityConfig {
     public DefaultSecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/css/**", "/js/**", "/images/**").permitAll() // разрешаем статику без авторизации
-                .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                .loginPage("/login")
-                .defaultSuccessUrl("/order/create", true)
                 .permitAll()
                 )
                 .logout(logout -> logout
-                .logoutUrl("/logout") // URL для обработки logout
-                .logoutSuccessUrl("/login?logout=true") // куда перенаправлять после выхода
-                .invalidateHttpSession(true) // очистить сессию
-                .deleteCookies("JSESSIONID") // удалить cookies
                 .permitAll()
                 )
                 .userDetailsService(userDetailsService);
